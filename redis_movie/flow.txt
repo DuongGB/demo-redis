@@ -1,0 +1,31 @@
+Kịch bản test đầy đủ:
+Xem sơ đồ ghế ban đầu
+
+GET /api/movies/show/1/seatmap → Tất cả ghế false
+Hold ghế A1
+
+POST /api/seats/1/A1/hold?userId=100&ttlSeconds=300
+Response: {"ok": true, "message": "Held"}
+Kiểm tra sơ đồ ghế
+
+GET /api/movies/show/1/seatmap → A1 = true
+Xác nhận đặt chỗ
+
+POST /api/seats/1/A1/confirm?userId=100
+Response: {"success": true, "message": "Booking confirmed successfully"}
+Kiểm tra trạng thái
+
+POST /api/seats/1/A1/status → {"status": true} (đã book chính thức)
+Thử hold lại ghế đã book
+
+POST /api/seats/1/A1/hold?userId=200 → {"ok": false, "message": "Seat busy"}
+Test release (chỉ work với hold, không với booked)
+
+POST /api/seats/1/B1/hold?userId=100
+POST /api/seats/1/B1/release?userId=100 → Release thành công
+POST /api/seats/1/A1/release?userId=100 → Không effect vì đã booked
+Flow hoạt động:
+Hold → Redis (TTL)
+Confirm → Xóa Redis + Lưu DB + Refresh cache
+Release → Xóa Redis + Refresh cache
+Status → Check Redis OR DB
