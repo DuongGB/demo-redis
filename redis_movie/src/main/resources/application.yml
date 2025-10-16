@@ -4,13 +4,13 @@ spring:
 
   data:
     redis:
-#      host: master.demo-redis.1swvaw.apse1.cache.amazonaws.com
-#      port: 6379
-#      password: redis123duongduong
+      host: master.demo-redis.1swvaw.apse1.cache.amazonaws.com
+      port: 6379
+      password: redis123duongduong
       ssl:
         enabled: true
-      host: localhost
-      port: 6379
+#      host: localhost
+#      port: 6379
 
   datasource:
 #    url: jdbc:postgresql://ep-falling-frost-a10639nq-pooler.ap-southeast-1.aws.neon.tech/moviesdb?sslmode=require&channel_binding=require

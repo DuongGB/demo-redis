@@ -53,6 +53,9 @@ public class MovieService {
     // Tạo seat map 10x10 (A1..J10) và mark status từ Redis hold + DB booking
     @Cacheable(cacheNames = "seatMapCache", key = "#showId")
     public SeatMap getSeatMap(Long showId) {
+        if (!showtimeRepository.existsById(showId)) {
+            throw new RuntimeException("Showtime not found: " + showId);
+        }
         Map<String, Boolean> map = new LinkedHashMap<>();
         char row = 'A';
         for (int r = 0; r < 10; r++) {

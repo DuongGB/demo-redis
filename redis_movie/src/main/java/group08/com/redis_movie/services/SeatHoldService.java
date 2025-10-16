@@ -33,6 +33,7 @@ public class SeatHoldService {
     RedisTemplate<String, Object> redisTemplate;
     BookingRepository bookingRepository;
 
+
     private String holdKey(Long showId, String seatId) {
         return "hold:seat:%d:%s".formatted(showId, seatId);
     }

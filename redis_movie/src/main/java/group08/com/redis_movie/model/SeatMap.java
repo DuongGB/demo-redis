@@ -9,6 +9,7 @@ package group08.com.redis_movie.model;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import lombok.*;
 
+import java.io.Serializable;
 import java.util.Map;
 
 /*
@@ -22,7 +23,7 @@ import java.util.Map;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class SeatMap {
+public class SeatMap implements Serializable {
     private Long showId;
     // key = seatId (vd: "A1"), value = status (true = đã giữ hoặc đã đặt)
     private Map<String, Boolean> seats;

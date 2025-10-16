@@ -45,20 +45,20 @@ public class CacheConfig {
     @Bean
     public RedisConnectionFactory redisConnectionFactory(
             @Value("${spring.data.redis.host}") String host,
-            @Value("${spring.data.redis.port}") int port
-//            @Value("${spring.data.redis.password:}") String password,
-//            @Value("${spring.data.redis.ssl.enabled:false}") boolean ssl
+            @Value("${spring.data.redis.port}") int port,
+            @Value("${spring.data.redis.password:}") String password,
+            @Value("${spring.data.redis.ssl.enabled:false}") boolean ssl
     ) {
-//        RedisStandaloneConfiguration conf = new RedisStandaloneConfiguration(host, port);
-//        if (password != null && !password.isBlank()) {
-//            conf.setPassword(RedisPassword.of(password));
-//        }
-//        LettuceClientConfiguration.LettuceClientConfigurationBuilder builder =
-//                LettuceClientConfiguration.builder();
-//        if (ssl) builder.useSsl();
-//        return new LettuceConnectionFactory(conf, builder.build());
         RedisStandaloneConfiguration conf = new RedisStandaloneConfiguration(host, port);
-        return new LettuceConnectionFactory(conf);
+        if (password != null && !password.isBlank()) {
+            conf.setPassword(RedisPassword.of(password));
+        }
+        LettuceClientConfiguration.LettuceClientConfigurationBuilder builder =
+                LettuceClientConfiguration.builder();
+        if (ssl) builder.useSsl();
+        return new LettuceConnectionFactory(conf, builder.build());
+//        RedisStandaloneConfiguration conf = new RedisStandaloneConfiguration(host, port);
+//        return new LettuceConnectionFactory(conf);
     }
 
     // ObjectMapper cho Redis cache - có type information
@@ -107,7 +107,6 @@ public class CacheConfig {
 
         Map<String, RedisCacheConfiguration> cacheConfigs = new HashMap<>();
         cacheConfigs.put("showtimeCache", defaultCfg.entryTtl(Duration.ofMinutes(5)));
-        cacheConfigs.put("seatMapCache", defaultCfg.entryTtl(Duration.ofSeconds(30)));
 
         return RedisCacheManager.builder(cf)
                 .cacheDefaults(defaultCfg)
